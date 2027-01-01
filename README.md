@@ -23,7 +23,7 @@ and official theme sources.
 ## Layout
 
 - `themes/ui/<id>/` - interface theme source (`manifest.toml`, `theme.css`, `assets/icons/`, fonts, license)
-- `themes/document/<id>/` - document theme source (`manifest.toml`, `theme.css`, optional `icon.svg`, license)
+- `themes/document/<id>/` - document theme source (`manifest.toml`, `theme.css`, assets/fonts, license); first theme: `latex-code`
 - `docs/theme-package.md` - `.kns` package format and CSS contract
 - `tools/check-themes.py` and `tools/check.sh` - theme source validation
 - `latest.json` - update manifest for official theme packages (generated for releases)

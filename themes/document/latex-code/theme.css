@@ -1,0 +1,49 @@
+/*
+ * Default document (editor) theme: LaTeX Code
+ * Code block palette inspired by the LaTeX document theme; CMU Typewriter font.
+ */
+
+@font-face {
+  font-family: "Koine CMU Typewriter";
+  src: local("CMU Typewriter Text"),
+    url("./assets/fonts/CMUTypewriter-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-document-style="latex-code"] {
+  --doc-editor-font: "Koine CMU Typewriter", "CMU Typewriter Text",
+    "New Computer Modern Mono", "Latin Modern Mono", ui-monospace, Menlo,
+    Consolas, monospace;
+
+  --doc-editor-bg: #f7f4ee;
+  --doc-editor-fg: #141414;
+  --doc-editor-gutter: #767676;
+  --doc-editor-active-line: rgba(0, 0, 0, 0.045);
+  --doc-editor-selection: #d8d8d8;
+
+  --doc-syntax-comment: #6b6b6b;
+  --doc-syntax-keyword: #7a1f1f;
+  --doc-syntax-string: #1f4a1f;
+  --doc-syntax-number: #7a3f0f;
+  --doc-syntax-function: #3a2a7a;
+  --doc-syntax-attr: #7a3f0f;
+  --doc-syntax-tag: #1f4a6b;
+}
+
+:root[data-document-style="latex-code"][data-theme="dark"] {
+  --doc-editor-bg: #232220;
+  --doc-editor-fg: #e4e0d7;
+  --doc-editor-gutter: #8b8679;
+  --doc-editor-active-line: rgba(255, 255, 255, 0.05);
+  --doc-editor-selection: #4a4033;
+
+  --doc-syntax-comment: #7d786c;
+  --doc-syntax-keyword: #e08b7f;
+  --doc-syntax-string: #94c08a;
+  --doc-syntax-number: #d8ab6b;
+  --doc-syntax-function: #a292d8;
+  --doc-syntax-attr: #d8ab6b;
+  --doc-syntax-tag: #86bcc8;
+}

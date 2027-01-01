@@ -1,0 +1,12 @@
+schema = 1
+kind = "document"
+id = "latex-code"
+name = "LaTeX Code"
+version = "0.1.0"
+api = "v1.0"
+description = "Default Koine editor theme inspired by the LaTeX theme code block, with CMU Typewriter."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[document]
+entry = "theme.css"

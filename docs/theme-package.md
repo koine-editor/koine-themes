@@ -113,6 +113,31 @@ must not target the application shell. The document theme owns source-editor
 surface colors, syntax colors, gutter, active line, selection and editor
 typography; the interface theme owns everything around it.
 
+Document themes define these variables in light mode and optionally override
+them under `[data-document-style="<id>"][data-theme="dark"]`:
+
+```css
+:root[data-document-style="plain-code"] {
+  --doc-editor-font: "CMU Typewriter Text", ui-monospace, monospace;
+  --doc-editor-bg: #f7f4ee;
+  --doc-editor-fg: #141414;
+  --doc-editor-gutter: #767676;
+  --doc-editor-active-line: rgba(0, 0, 0, 0.045);
+  --doc-editor-selection: #d8d8d8;
+  --doc-syntax-comment: #6b6b6b;
+  --doc-syntax-keyword: #7a1f1f;
+  --doc-syntax-string: #1f4a1f;
+  --doc-syntax-number: #7a3f0f;
+  --doc-syntax-function: #3a2a7a;
+  --doc-syntax-attr: #7a3f0f;
+  --doc-syntax-tag: #1f4a6b;
+}
+```
+
+The host applies these variables to the CodeMirror editor; omitted variables
+fall back to the built-in defaults. The first bundled document theme is
+`themes/document/latex-code/` (LaTeX Code).
+
 ## Interface icons
 
 An interface theme may bundle its own monochrome SVG icons under
