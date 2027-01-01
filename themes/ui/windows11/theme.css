@@ -203,3 +203,53 @@
     backdrop-filter: none;
   }
 }
+
+/* Icon pack */
+[data-ui-style="windows11"] {
+  --icon-advanced: url("./assets/icons/advanced.svg");
+  --icon-bold: url("./assets/icons/bold.svg");
+  --icon-close: url("./assets/icons/close.svg");
+  --icon-code-block: url("./assets/icons/code-block.svg");
+  --icon-code: url("./assets/icons/code.svg");
+  --icon-columns: url("./assets/icons/columns.svg");
+  --icon-settings: url("./assets/icons/configure.svg");
+  --icon-copy: url("./assets/icons/copy.svg");
+  --icon-delete: url("./assets/icons/delete.svg");
+  --icon-document-theme: url("./assets/icons/doc-theme.svg");
+  --icon-export: url("./assets/icons/document-export.svg");
+  --icon-new: url("./assets/icons/document-new.svg");
+  --icon-open: url("./assets/icons/document-open.svg");
+  --icon-save-as: url("./assets/icons/document-save-as.svg");
+  --icon-save: url("./assets/icons/document-save.svg");
+  --icon-erase: url("./assets/icons/eraser.svg");
+  --icon-file: url("./assets/icons/file.svg");
+  --icon-search: url("./assets/icons/find.svg");
+  --icon-focus: url("./assets/icons/focus.svg");
+  --icon-folder-open: url("./assets/icons/folder-open.svg");
+  --icon-folder: url("./assets/icons/folder.svg");
+  --icon-heading-1: url("./assets/icons/heading1.svg");
+  --icon-heading-2: url("./assets/icons/heading2.svg");
+  --icon-heading-3: url("./assets/icons/heading3.svg");
+  --icon-highlight: url("./assets/icons/highlight.svg");
+  --icon-image: url("./assets/icons/image.svg");
+  --icon-italic: url("./assets/icons/italic.svg");
+  --icon-keys: url("./assets/icons/keys.svg");
+  --icon-link: url("./assets/icons/link.svg");
+  --icon-list: url("./assets/icons/list-bullet.svg");
+  --icon-list-numbered: url("./assets/icons/list-ordered.svg");
+  --icon-markdown: url("./assets/icons/markdown.svg");
+  --icon-more: url("./assets/icons/more.svg");
+  --icon-paste: url("./assets/icons/paste.svg");
+  --icon-plugin: url("./assets/icons/plugin.svg");
+  --icon-quote: url("./assets/icons/quote.svg");
+  --icon-sidebar-collapse: url("./assets/icons/sidebar-collapse.svg");
+  --icon-sidebar: url("./assets/icons/sidebar-toggle.svg");
+  --icon-strike: url("./assets/icons/strike.svg");
+  --icon-subscript: url("./assets/icons/subscript.svg");
+  --icon-superscript: url("./assets/icons/superscript.svg");
+  --icon-task: url("./assets/icons/task.svg");
+  --icon-underline: url("./assets/icons/underline.svg");
+  --icon-unfold: url("./assets/icons/unfold.svg");
+  --icon-update: url("./assets/icons/update.svg");
+  --icon-window: url("./assets/icons/window.svg");
+}

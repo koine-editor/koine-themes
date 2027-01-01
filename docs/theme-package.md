@@ -113,6 +113,36 @@ must not target the application shell. The document theme owns source-editor
 surface colors, syntax colors, gutter, active line, selection and editor
 typography; the interface theme owns everything around it.
 
+## Interface icons
+
+An interface theme may bundle its own monochrome SVG icons under
+`assets/icons/`. Theme CSS maps logical icon variables inside the interface
+scope:
+
+```css
+[data-ui-style="plain"] {
+  --icon-sidebar: url("./assets/icons/sidebar-toggle.svg");
+  --icon-new: url("./assets/icons/document-new.svg");
+  --icon-open: url("./assets/icons/document-open.svg");
+  --icon-save: url("./assets/icons/document-save.svg");
+  --icon-settings: url("./assets/icons/configure.svg");
+  --icon-bold: url("./assets/icons/bold.svg");
+  --icon-italic: url("./assets/icons/italic.svg");
+}
+```
+
+The host renders these variables as masks with `currentColor`; a missing
+variable falls back to the built-in icon. Known logical names include
+`sidebar`, `sidebar-collapse`, `new`, `open`, `save`, `save-as`, `export`,
+`settings`, `plugin`, `window`, `close`, `bold`, `italic`, `underline`,
+`strike`, `superscript`, `subscript`, `highlight`, `code`, `code-block`,
+`link`, `list`, `list-numbered`, `quote`, `delete`, `copy`, `paste`, `search`,
+`replace`, `focus`, `more`, `task`, `file`, `folder`, `folder-open`, `image`,
+`spellcheck`, `update`, `heading-1`, `heading-2`, `heading-3`, `erase`,
+`advanced`, `markdown`, `unfold`, `document-theme`, `keys` and `columns`.
+Themes declare only the icons they ship. Icon files and their upstream
+licenses stay inside the package directory; remote icon URLs are rejected.
+
 Rules:
 
 - CSS and static assets only; theme packages never contain executable code.
