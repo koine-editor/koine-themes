@@ -8,7 +8,7 @@ independent axes, each with its own import location:
 - **Interface themes** style the application shell (header, toolbar, sidebar,
   dialogs, settings and status bar). Import them in Settings -> Appearance ->
   Interface style.
-- **Editor themes** style the source editor (colors, syntax highlighting,
+- **Document themes** style the source editor (colors, syntax highlighting,
   gutters, active line, selection and editor typography). Import them in
   Settings -> Editor -> Editor theme.
 
@@ -23,8 +23,9 @@ and official theme sources.
 ## Layout
 
 - `themes/ui/<id>/` - interface theme source (`manifest.toml`, `theme.css`, optional `icon.svg`, assets, fonts, license)
-- `themes/editor/<id>/` - editor theme source (`manifest.toml`, `theme.css`, optional `icon.svg`, license)
+- `themes/document/<id>/` - document theme source (`manifest.toml`, `theme.css`, optional `icon.svg`, license)
 - `docs/theme-package.md` - `.kns` package format and CSS contract
+- `tools/check-themes.py` and `tools/check.sh` - theme source validation
 - `latest.json` - update manifest for official theme packages (generated for releases)
 
 ## License

@@ -1,0 +1,12 @@
+schema = 1
+kind = "interface"
+id = "windows11"
+name = "Windows 11"
+version = "0.1.0"
+api = "v1.0"
+description = "Windows 11 Fluent-inspired interface theme with light and dark palettes."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[interface]
+entry = "theme.css"

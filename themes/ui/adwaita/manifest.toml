@@ -1,0 +1,12 @@
+schema = 1
+kind = "interface"
+id = "adwaita"
+name = "Adwaita"
+version = "0.1.0"
+api = "v1.0"
+description = "GNOME Adwaita-inspired interface theme with bundled Adwaita fonts."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[interface]
+entry = "theme.css"

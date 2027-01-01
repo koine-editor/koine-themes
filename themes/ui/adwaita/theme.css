@@ -1,0 +1,235 @@
+/*
+ * Koine interface theme: Adwaita
+ * Light and dark palette with bundled Adwaita Sans and Adwaita Mono.
+ */
+
+@font-face {
+  font-family: "Adwaita Sans";
+  src: url("./assets/fonts/AdwaitaSans-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adwaita Sans";
+  src: url("./assets/fonts/AdwaitaSans-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adwaita Mono";
+  src: url("./assets/fonts/AdwaitaMono-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adwaita Mono";
+  src: url("./assets/fonts/AdwaitaMono-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root[data-ui-style="adwaita"] {
+  color-scheme: light;
+  --ui-font-size: 14px;
+  --ui-font: "Adwaita Sans", "Noto Sans CJK SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  --radius-sm: 5px;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --control-height: 34px;
+  --toolbar-height: 48px;
+  --spacing: 10px;
+
+  --bg: #fafafb;
+  --pane: #ffffff;
+  --header: #ffffff;
+  --shortcuts: #f3f3f5;
+  --sidebar: #ebebed;
+  --fg: #1e1e1e;
+  --muted: #606061;
+  --border: rgba(0, 0, 6, 0.12);
+  --hover: rgba(0, 0, 6, 0.08);
+  --accent: #3584e4;
+  --accent-fg: #ffffff;
+  --danger: #c0392b;
+  --warn: #b7791f;
+  --pdf-bg: #e4e4e7;
+  --pdf-empty: #606061;
+  --page-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+
+  --btn-bg: transparent;
+  --btn-bg-hover: rgba(0, 0, 6, 0.08);
+  --btn-bg-active: rgba(0, 0, 6, 0.12);
+  --btn-border: transparent;
+  --switch-off: rgba(0, 0, 6, 0.15);
+  --switch-w: 48px;
+  --switch-h: 26px;
+  --switch-knob: 20px;
+  --switch-travel: 22px;
+  --popup-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-ui-style="adwaita"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #222226;
+  --pane: #36363a;
+  --header: #2e2e32;
+  --shortcuts: #2e2e32;
+  --sidebar: #2e2e32;
+  --fg: #ffffff;
+  --muted: #b1b1b5;
+  --border: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  --accent: #78aeed;
+  --accent-fg: #10131a;
+  --danger: #e57373;
+  --warn: #e0b04a;
+  --pdf-bg: #1a1a1e;
+  --pdf-empty: #b1b1b5;
+  --page-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+
+  --btn-bg: transparent;
+  --btn-bg-hover: rgba(255, 255, 255, 0.08);
+  --btn-bg-active: rgba(255, 255, 255, 0.12);
+  --switch-off: rgba(255, 255, 255, 0.15);
+  --popup-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-ui-style="adwaita"] #headerbar {
+  background: var(--header);
+  border-bottom-color: var(--border);
+}
+
+[data-ui-style="adwaita"] #shortcutsbar,
+[data-ui-style="adwaita"] #preview-toolbar,
+[data-ui-style="adwaita"] #build-header {
+  background: var(--shortcuts);
+  border-color: var(--border);
+}
+
+[data-ui-style="adwaita"] #statusbar {
+  background: var(--header);
+  border-top-color: var(--border);
+}
+
+[data-ui-style="adwaita"] #sidebar {
+  background: var(--sidebar);
+}
+
+[data-ui-style="adwaita"] .sidebar-tabs button.active {
+  background: var(--pane);
+  border-color: var(--border);
+}
+
+[data-ui-style="adwaita"] .small-btn,
+[data-ui-style="adwaita"] .custom-select-button,
+[data-ui-style="adwaita"] .setting-row input[type="number"],
+[data-ui-style="adwaita"] .setting-row .text-input,
+[data-ui-style="adwaita"] .symbol-search-input {
+  background: var(--btn-bg);
+  border-color: var(--border);
+  border-radius: var(--radius);
+}
+
+[data-ui-style="adwaita"] .small-btn:hover,
+[data-ui-style="adwaita"] .custom-select-button:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-ui-style="adwaita"] .small-btn:active:not(:disabled),
+[data-ui-style="adwaita"] .custom-select-button:active {
+  background: var(--btn-bg-active);
+}
+
+[data-ui-style="adwaita"] .suggested,
+[data-ui-style="adwaita"] .hb-btn,
+[data-ui-style="adwaita"] .text-btn {
+  border-radius: var(--radius);
+}
+
+[data-ui-style="adwaita"] .suggested {
+  font-weight: 600;
+}
+
+[data-ui-style="adwaita"] .segmented {
+  border-radius: var(--radius);
+}
+
+[data-ui-style="adwaita"] .segmented button,
+[data-ui-style="adwaita"] .segmented button.active {
+  border-radius: 0;
+}
+
+[data-ui-style="adwaita"] .settings-card,
+[data-ui-style="adwaita"] .plugin-card,
+[data-ui-style="adwaita"] .palette-card,
+[data-ui-style="adwaita"] .settings-search,
+[data-ui-style="adwaita"] .about-credit-list {
+  background: var(--pane);
+  border-color: var(--border);
+}
+
+[data-ui-style="adwaita"] .settings-card,
+[data-ui-style="adwaita"] .plugin-card,
+[data-ui-style="adwaita"] .palette-card {
+  border-radius: var(--radius);
+}
+
+[data-ui-style="adwaita"] #settings-dialog {
+  background: var(--pane);
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--popup-shadow);
+}
+
+[data-ui-style="adwaita"] .header-popup,
+[data-ui-style="adwaita"] .custom-select-menu,
+[data-ui-style="adwaita"] .profile-menu,
+[data-ui-style="adwaita"] .doc-tab-popup {
+  background: var(--pane);
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--popup-shadow);
+}
+
+[data-ui-style="adwaita"] .settings-nav button,
+[data-ui-style="adwaita"] .profile-option,
+[data-ui-style="adwaita"] .custom-select-option,
+[data-ui-style="adwaita"] .header-popup button,
+[data-ui-style="adwaita"] .outline-item {
+  border-radius: var(--radius-sm);
+}
+
+[data-ui-style="adwaita"] .settings-nav button.active {
+  border-radius: var(--radius);
+}
+
+[data-ui-style="adwaita"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch {
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border-radius: 13px;
+  background: var(--switch-off);
+}
+
+[data-ui-style="adwaita"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch::after {
+  top: 3px;
+  left: 3px;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+}
+
+[data-ui-style="adwaita"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked {
+  background: var(--accent);
+}
+
+[data-ui-style="adwaita"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked::after {
+  transform: translateX(var(--switch-travel));
+}

@@ -1,0 +1,262 @@
+/*
+ * Koine interface theme: macOS
+ * Light and dark palette with translucent popups and system-like controls.
+ */
+
+:root[data-ui-style="macos"] {
+  color-scheme: light;
+  --ui-font-size: 13px;
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --control-height: 28px;
+  --toolbar-height: 40px;
+  --tabbar-height: 30px;
+  --statusbar-height: 24px;
+  --spacing: 8px;
+
+  --bg: #f2f2f7;
+  --pane: #ffffff;
+  --header: rgba(255, 255, 255, 0.97);
+  --shortcuts: #e5e5ea;
+  --sidebar: #e6e6e6;
+  --fg: rgba(0, 0, 0, 0.85);
+  --muted: rgba(60, 60, 67, 0.6);
+  --border: rgba(60, 60, 67, 0.18);
+  --hover: rgba(120, 120, 128, 0.14);
+  --accent: #007aff;
+  --accent-fg: #ffffff;
+  --danger: #ff3b30;
+  --warn: #ff9500;
+  --pdf-bg: #d7d7dc;
+  --pdf-empty: rgba(60, 60, 67, 0.6);
+  --page-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+
+  --btn-bg: rgba(0, 0, 0, 0.08);
+  --btn-bg-hover: rgba(0, 0, 0, 0.11);
+  --btn-bg-active: rgba(0, 0, 0, 0.16);
+  --btn-border: transparent;
+  --select-bg: #ffffff;
+  --select-border: rgba(0, 0, 0, 0.1);
+  --switch-off: #d1d1d6;
+  --switch-w: 38px;
+  --switch-h: 22px;
+  --switch-knob: 18px;
+  --switch-travel: 16px;
+
+  --material-bg: rgba(240, 240, 240, 0.97);
+  --popup-shadow: 0 8px 48px rgba(0, 0, 0, 0.25);
+  --settings-bg: #f5f5f5;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.5);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.62);
+}
+
+:root[data-ui-style="macos"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1c1e;
+  --pane: #2c2c2e;
+  --header: rgba(28, 28, 30, 0.97);
+  --shortcuts: #252528;
+  --sidebar: #161616;
+  --fg: rgba(255, 255, 255, 0.85);
+  --muted: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.13);
+  --hover: rgba(120, 120, 128, 0.24);
+  --accent: #0a84ff;
+  --accent-fg: #ffffff;
+  --danger: #ff453a;
+  --warn: #ff9f0a;
+  --pdf-bg: #141416;
+  --pdf-empty: rgba(255, 255, 255, 0.55);
+  --page-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  --btn-bg: rgba(255, 255, 255, 0.07);
+  --btn-bg-hover: rgba(255, 255, 255, 0.11);
+  --btn-bg-active: rgba(255, 255, 255, 0.16);
+  --select-bg: #1e1e1e;
+  --select-border: rgba(255, 255, 255, 0.1);
+  --switch-off: #636366;
+  --material-bg: rgba(58, 58, 62, 0.97);
+  --popup-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --settings-bg: #1e1e1e;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.5);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.62);
+}
+
+[data-ui-style="macos"] #headerbar {
+  background: var(--header);
+  border-bottom-color: var(--border);
+}
+
+[data-ui-style="macos"] #shortcutsbar,
+[data-ui-style="macos"] #preview-toolbar,
+[data-ui-style="macos"] #build-header {
+  background: var(--shortcuts);
+  border-color: var(--border);
+}
+
+[data-ui-style="macos"] #statusbar {
+  background: var(--shortcuts);
+  border-top-color: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ui-style="macos"] #sidebar,
+[data-ui-style="macos"] .settings-sidebar {
+  background: var(--sidebar);
+}
+
+[data-ui-style="macos"] #settings-dialog {
+  background: var(--settings-bg);
+  border-color: var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.3), 0 0 1px rgba(0, 0, 0, 0.8);
+}
+
+[data-ui-style="macos"] .settings-card,
+[data-ui-style="macos"] .plugin-card,
+[data-ui-style="macos"] .palette-card,
+[data-ui-style="macos"] .about-credit-list {
+  background: var(--pane);
+  border-color: var(--border);
+  border-radius: var(--radius);
+}
+
+[data-ui-style="macos"] .settings-search {
+  background: var(--select-bg);
+  border-color: var(--select-border);
+  border-radius: var(--radius-sm);
+}
+
+[data-ui-style="macos"] .header-popup,
+[data-ui-style="macos"] .custom-select-menu,
+[data-ui-style="macos"] .profile-menu,
+[data-ui-style="macos"] .doc-tab-popup {
+  background: var(--material-bg);
+  border-color: transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--popup-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+[data-ui-style="macos"] .small-btn,
+[data-ui-style="macos"] .custom-select-button {
+  background: var(--btn-bg);
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: background 90ms ease, transform 110ms ease;
+}
+
+[data-ui-style="macos"] .small-btn:hover,
+[data-ui-style="macos"] .custom-select-button:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-ui-style="macos"] .small-btn:active:not(:disabled),
+[data-ui-style="macos"] .custom-select-button:active,
+[data-ui-style="macos"] .suggested:active:not(:disabled) {
+  background: var(--btn-bg-active);
+  transform: scale(0.97);
+}
+
+[data-ui-style="macos"] .suggested {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+[data-ui-style="macos"] .segmented {
+  background: var(--btn-bg);
+  border-color: transparent;
+  border-radius: 7px;
+}
+
+[data-ui-style="macos"] .segmented button {
+  border-radius: 0;
+}
+
+[data-ui-style="macos"] .segmented button.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+[data-ui-style="macos"] .settings-nav button,
+[data-ui-style="macos"] .profile-option,
+[data-ui-style="macos"] .custom-select-option,
+[data-ui-style="macos"] .header-popup button,
+[data-ui-style="macos"] .outline-item {
+  border-radius: var(--radius-sm);
+}
+
+[data-ui-style="macos"] .custom-select-option.selected,
+[data-ui-style="macos"] .settings-nav button.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+[data-ui-style="macos"] .doc-tab-button {
+  border-radius: 7px;
+}
+
+[data-ui-style="macos"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch {
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border-radius: 11px;
+  background: var(--switch-off);
+}
+
+[data-ui-style="macos"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch::after {
+  top: 2px;
+  left: 2px;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+}
+
+[data-ui-style="macos"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked {
+  background: var(--accent);
+}
+
+[data-ui-style="macos"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked::after {
+  transform: translateX(var(--switch-travel));
+}
+
+[data-ui-style="macos"] ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+}
+
+[data-ui-style="macos"] ::-webkit-scrollbar-track,
+[data-ui-style="macos"] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+[data-ui-style="macos"] ::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 7px;
+  background-color: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  box-shadow: none;
+}
+
+[data-ui-style="macos"] ::-webkit-scrollbar-thumb:hover,
+[data-ui-style="macos"] ::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-ui-style="macos"] .header-popup,
+  [data-ui-style="macos"] .custom-select-menu,
+  [data-ui-style="macos"] .profile-menu,
+  [data-ui-style="macos"] .doc-tab-popup {
+    background: var(--pane);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

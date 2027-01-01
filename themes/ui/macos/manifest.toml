@@ -1,0 +1,12 @@
+schema = 1
+kind = "interface"
+id = "macos"
+name = "macOS"
+version = "0.1.0"
+api = "v1.0"
+description = "macOS-inspired interface theme with translucent popups and system accents."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[interface]
+entry = "theme.css"

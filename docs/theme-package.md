@@ -1,20 +1,25 @@
 # Koine Theme Package (.kns) Specification
 
 Status: draft. This document describes the planned visual theme package format
-for Koine. Koine uses the same `.kns` container for interface themes, editor
-themes and language packages; this document covers the `[ui]` and `[editor]`
-sections.
+for Koine. Koine uses the same `.kns` container for interface themes, document
+themes and language packages. Every package declares exactly one kind at the
+root of `manifest.toml`.
 
 ## Two independent axes
 
-| Axis | Settings import location | Installed directory | Root attribute | Scope |
-|---|---|---|---|---|
-| Interface theme | Settings -> Appearance -> Interface style | `themes/ui/<id>/` | `data-ui-style="<id>"` | Application shell only |
-| Editor theme | Settings -> Editor -> Editor theme | `themes/editor/<id>/` | `data-editor-style="<id>"` | Source editor only |
+| Axis | Manifest `kind` | Settings import location | Installed directory | Root attribute | Scope |
+|---|---|---|---|---|---|
+| Interface theme | `"interface"` | Settings -> Appearance -> Interface style | `themes/ui/<id>/` | `data-ui-style="<id>"` | Application shell only |
+| Document theme | `"document"` | Settings -> Editor -> Editor theme | `themes/document/<id>/` | `data-document-style="<id>"` | Source editor only |
 
-Selecting an interface theme does not change the editor theme and vice versa.
-Each axis stores its own selected id. A package may contain both sections; each
-import location installs and manages the section matching that axis.
+Selecting an interface theme does not change the document theme and vice versa.
+Each axis stores its own selected id. The root `kind` field in `manifest.toml`
+is mandatory and determines the target axis; the import entry must match it.
+Importing an interface theme from the document/editor theme import location, or
+a document theme from the interface style import location, is rejected with an
+error before anything is installed. Language packages use `kind = "language"`
+and are imported only from the plugins surface. A package declares exactly one
+kind.
 
 ## Container
 
@@ -43,6 +48,7 @@ LICENSE.md
 
 ```toml
 schema = 1
+kind = "interface"          # required: interface | document | language
 id = "plain"
 name = "Plain"
 version = "0.1.0"
@@ -52,33 +58,31 @@ authors = ["Koine"]
 license = "BSD-2-Clause"
 icon = "icon.svg"
 
-[ui]
+[interface]                 # [document] for kind = "document"
 entry = "theme.css"
-
-# or, for an editor theme:
-# [editor]
-# entry = "theme.css"
 
 [update]
 manifest = "https://raw.githubusercontent.com/koine-editor/koine-themes/main/latest.json"
 ```
 
+- `kind`: required; `interface`, `document` or `language`. The section name
+  must match (`[interface]`, `[document]` or `[language]`).
 - `id`: lowercase letters, digits, `.`, `_`, `-`; 1-64 characters.
 - `api`: host API version; `v1.0` for the current host.
 - `icon`: optional relative path to `.svg`, `.png`, `.jpg` or `.webp` (max 512 KiB).
-- `[ui].entry`: main CSS file relative to the package root.
+- `[interface].entry` / `[document].entry`: main CSS file relative to the package root.
 - `[update].manifest`: optional HTTPS update manifest URL.
 
-A `.kns` package may contain a `[ui]` section, an `[editor]` section, a
-`[language]` section, or any combination. Each import location installs the
-section(s) it handles.
+A package must declare exactly one kind and one matching section. Importing a
+package through the wrong import location fails with an error; the host never
+guesses the kind from CSS/script contents.
 
 ## CSS contract
 
 The host sets these attributes on the document root:
 
 - `data-ui-style="<id>"` for the active interface style;
-- `data-editor-style="<id>"` for the active editor theme;
+- `data-document-style="<id>"` for the active document/editor theme;
 - `data-theme="light"` or `data-theme="dark"` for the effective appearance.
 
 Interface theme rules should be scoped under `[data-ui-style="<id>"]` and must
@@ -104,8 +108,8 @@ not target the source editor:
 }
 ```
 
-Editor theme rules should be scoped under `[data-editor-style="<id>"]` and
-must not target the application shell. The editor theme owns source-editor
+Document theme rules should be scoped under `[data-document-style="<id>"]` and
+must not target the application shell. The document theme owns source-editor
 surface colors, syntax colors, gutter, active line, selection and editor
 typography; the interface theme owns everything around it.
 
@@ -123,7 +127,7 @@ Rules:
 ## Installation
 
 Installed interface theme packages live in `~/.config/koine/themes/ui/<id>/`
-and editor theme packages live in `~/.config/koine/themes/editor/<id>/`
+and document theme packages live in `~/.config/koine/themes/document/<id>/`
 (macOS `~/Library/Application Support/koine/...`, Windows `%APPDATA%\koine\...`).
 Imports are validated in a temporary directory and atomically replace an
 existing package with the same id in that axis. Removing a theme deletes its
