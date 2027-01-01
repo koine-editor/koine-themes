@@ -1,0 +1,369 @@
+/*
+ * Koine interface theme: Carbon (IBM Carbon-inspired)
+ * Square, high-contrast interface with IBM Plex Sans SC and IBM Plex Mono.
+ */
+
+@font-face {
+  font-family: "Koine IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSansSC-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Koine IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSansSC-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Koine IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSansSC-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Koine IBM Plex Mono";
+  src: url("./assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-ui-style="carbon"] {
+  color-scheme: light;
+  --ui-font-size: 14px;
+  --ui-font: "Koine IBM Plex Sans", "IBM Plex Sans", "Noto Sans CJK SC",
+    "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 2px;
+  --control-height: 32px;
+  --toolbar-height: 40px;
+  --statusbar-height: 32px;
+  --tabbar-height: 40px;
+  --spacing: 8px;
+  --carbon-focus-width: 2px;
+  --carbon-focus-offset: -2px;
+
+  --bg: #ffffff;
+  --pane: #ffffff;
+  --header: #ffffff;
+  --shortcuts: #f4f4f4;
+  --sidebar: #f4f4f4;
+  --fg: #161616;
+  --muted: #525252;
+  --border: #e0e0e0;
+  --hover: #e8e8e8;
+  --accent: #0f62fe;
+  --accent-fg: #ffffff;
+  --danger: #da1e28;
+  --warn: #8e6a00;
+  --pdf-bg: #e8e8e8;
+  --pdf-empty: #525252;
+  --page-shadow: 0 2px 6px rgba(22, 22, 22, 0.3);
+
+  --btn-bg: #f4f4f4;
+  --btn-bg-hover: #e8e8e8;
+  --btn-bg-active: #c6c6c6;
+  --btn-border: #8d8d8d;
+  --btn-primary-hover: #0353e9;
+  --btn-primary-active: #002d9c;
+  --switch-off: #8d8d8d;
+  --switch-w: 32px;
+  --switch-h: 16px;
+  --switch-knob: 10px;
+  --switch-travel: 16px;
+
+  --popup-shadow: 0 2px 6px rgba(22, 22, 22, 0.3);
+  --carbon-layer: #f4f4f4;
+  --carbon-row-hover: #e8e8e8;
+  --carbon-row-selected: #d0e2ff;
+}
+
+:root[data-ui-style="carbon"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161616;
+  --pane: #262626;
+  --header: #161616;
+  --shortcuts: #262626;
+  --sidebar: #262626;
+  --fg: #f4f4f4;
+  --muted: #c6c6c6;
+  --border: #393939;
+  --hover: #333333;
+  --accent: #0062ff;
+  --accent-fg: #ffffff;
+  --danger: #fa4d56;
+  --warn: #f1c21b;
+  --pdf-bg: #0f0f0f;
+  --pdf-empty: #c6c6c6;
+  --page-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+
+  --btn-bg: #262626;
+  --btn-bg-hover: #333333;
+  --btn-bg-active: #393939;
+  --btn-border: #6f6f6f;
+  --btn-primary-hover: #0050e6;
+  --btn-primary-active: #002d9c;
+  --switch-off: #6f6f6f;
+  --popup-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  --carbon-layer: #262626;
+  --carbon-row-hover: #353535;
+  --carbon-row-selected: #393939;
+}
+
+[data-ui-style="carbon"] body {
+  letter-spacing: 0.16px;
+}
+
+[data-ui-style="carbon"] #headerbar {
+  background: var(--header);
+  border-bottom-color: var(--border);
+}
+
+[data-ui-style="carbon"] #shortcutsbar,
+[data-ui-style="carbon"] #preview-toolbar,
+[data-ui-style="carbon"] #build-header {
+  background: var(--shortcuts);
+  border-color: var(--border);
+}
+
+[data-ui-style="carbon"] #statusbar {
+  background: var(--shortcuts);
+  border-top-color: var(--border);
+}
+
+[data-ui-style="carbon"] #sidebar,
+[data-ui-style="carbon"] .settings-sidebar {
+  background: var(--sidebar);
+}
+
+[data-ui-style="carbon"] .sidebar-tabs button {
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] .sidebar-tabs button.active {
+  background: var(--pane);
+  border-color: var(--border);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+[data-ui-style="carbon"] .settings-card,
+[data-ui-style="carbon"] .plugin-card,
+[data-ui-style="carbon"] .palette-card,
+[data-ui-style="carbon"] .about-credit-list {
+  background: var(--pane);
+  border-color: var(--border);
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] #settings-dialog {
+  background: var(--pane);
+  border-color: var(--border);
+  border-radius: 0;
+  box-shadow: var(--popup-shadow);
+}
+
+[data-ui-style="carbon"] .settings-search,
+[data-ui-style="carbon"] .setting-row input[type="number"],
+[data-ui-style="carbon"] .setting-row .text-input,
+[data-ui-style="carbon"] .symbol-search-input {
+  background: var(--shortcuts);
+  border: 1px solid transparent;
+  border-bottom-color: var(--muted);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-ui-style="carbon"] .settings-search:focus,
+[data-ui-style="carbon"] .setting-row input[type="number"]:focus,
+[data-ui-style="carbon"] .setting-row .text-input:focus,
+[data-ui-style="carbon"] .symbol-search-input:focus {
+  border-bottom-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+[data-ui-style="carbon"] .header-popup,
+[data-ui-style="carbon"] .custom-select-menu,
+[data-ui-style="carbon"] .profile-menu,
+[data-ui-style="carbon"] .doc-tab-popup {
+  background: var(--carbon-layer);
+  border-color: var(--muted);
+  border-radius: 0;
+  box-shadow: var(--popup-shadow);
+}
+
+[data-ui-style="carbon"] .small-btn,
+[data-ui-style="carbon"] .custom-select-button {
+  min-height: 32px;
+  background: var(--btn-bg);
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  color: var(--fg);
+  letter-spacing: 0.16px;
+}
+
+[data-ui-style="carbon"] .small-btn:hover,
+[data-ui-style="carbon"] .custom-select-button:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-ui-style="carbon"] .small-btn:active:not(:disabled),
+[data-ui-style="carbon"] .custom-select-button:active {
+  background: var(--btn-bg-active);
+}
+
+[data-ui-style="carbon"] .suggested {
+  min-height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+  letter-spacing: 0.16px;
+}
+
+[data-ui-style="carbon"] .suggested:hover:not(:disabled) {
+  border-color: var(--btn-primary-hover);
+  background: var(--btn-primary-hover);
+  filter: none;
+}
+
+[data-ui-style="carbon"] .suggested:active:not(:disabled) {
+  border-color: var(--btn-primary-active);
+  background: var(--btn-primary-active);
+}
+
+[data-ui-style="carbon"] .hb-btn,
+[data-ui-style="carbon"] .text-btn {
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] .segmented {
+  border-color: var(--border);
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] .segmented button,
+[data-ui-style="carbon"] .segmented button.active {
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] .segmented button.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+[data-ui-style="carbon"] .settings-nav button,
+[data-ui-style="carbon"] .profile-option,
+[data-ui-style="carbon"] .custom-select-option,
+[data-ui-style="carbon"] .header-popup button,
+[data-ui-style="carbon"] .outline-item,
+[data-ui-style="carbon"] .doc-tab-row,
+[data-ui-style="carbon"] .doc-tab-button,
+[data-ui-style="carbon"] .doc-tab-close {
+  border-radius: 0;
+}
+
+[data-ui-style="carbon"] .settings-nav button.active {
+  background: var(--pane);
+  color: var(--fg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+[data-ui-style="carbon"] .custom-select-option.selected {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+[data-ui-style="carbon"] button:focus-visible,
+[data-ui-style="carbon"] input:focus-visible,
+[data-ui-style="carbon"] select:focus-visible {
+  outline: var(--carbon-focus-width) solid var(--accent);
+  outline-offset: var(--carbon-focus-offset);
+}
+
+[data-ui-style="carbon"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch {
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border-radius: 8px;
+  background: var(--switch-off);
+}
+
+[data-ui-style="carbon"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch::after {
+  top: 3px;
+  left: 3px;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+}
+
+[data-ui-style="carbon"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked {
+  background: var(--accent);
+}
+
+[data-ui-style="carbon"] :is(.setting-row, .plugin-enable) input[type="checkbox"].switch:checked::after {
+  transform: translateX(var(--switch-travel));
+}
+
+[data-ui-style="carbon"] .settings-footer {
+  background: var(--shortcuts);
+  border-top-color: var(--border);
+}
+
+/* Icon pack */
+[data-ui-style="carbon"] {
+  --icon-advanced: url("./assets/icons/advanced.svg");
+  --icon-bold: url("./assets/icons/bold.svg");
+  --icon-close: url("./assets/icons/close.svg");
+  --icon-code-block: url("./assets/icons/code-block.svg");
+  --icon-code: url("./assets/icons/code.svg");
+  --icon-columns: url("./assets/icons/columns.svg");
+  --icon-settings: url("./assets/icons/configure.svg");
+  --icon-copy: url("./assets/icons/copy.svg");
+  --icon-delete: url("./assets/icons/delete.svg");
+  --icon-document-theme: url("./assets/icons/doc-theme.svg");
+  --icon-export: url("./assets/icons/document-export.svg");
+  --icon-new: url("./assets/icons/document-new.svg");
+  --icon-open: url("./assets/icons/document-open.svg");
+  --icon-save-as: url("./assets/icons/document-save-as.svg");
+  --icon-save: url("./assets/icons/document-save.svg");
+  --icon-file: url("./assets/icons/file.svg");
+  --icon-replace: url("./assets/icons/find-replace.svg");
+  --icon-search: url("./assets/icons/find.svg");
+  --icon-focus: url("./assets/icons/focus.svg");
+  --icon-folder-open: url("./assets/icons/folder-open.svg");
+  --icon-folder: url("./assets/icons/folder.svg");
+  --icon-heading-1: url("./assets/icons/heading1.svg");
+  --icon-heading-2: url("./assets/icons/heading2.svg");
+  --icon-heading-3: url("./assets/icons/heading3.svg");
+  --icon-image: url("./assets/icons/image.svg");
+  --icon-italic: url("./assets/icons/italic.svg");
+  --icon-keys: url("./assets/icons/keys.svg");
+  --icon-link: url("./assets/icons/link.svg");
+  --icon-list: url("./assets/icons/list-bullet.svg");
+  --icon-list-numbered: url("./assets/icons/list-ordered.svg");
+  --icon-markdown: url("./assets/icons/markdown.svg");
+  --icon-more: url("./assets/icons/more.svg");
+  --icon-paste: url("./assets/icons/paste.svg");
+  --icon-plugin: url("./assets/icons/plugin.svg");
+  --icon-quote: url("./assets/icons/quote.svg");
+  --icon-sidebar-collapse: url("./assets/icons/sidebar-collapse.svg");
+  --icon-sidebar: url("./assets/icons/sidebar-toggle.svg");
+  --icon-spellcheck: url("./assets/icons/spellcheck.svg");
+  --icon-strike: url("./assets/icons/strike.svg");
+  --icon-subscript: url("./assets/icons/subscript.svg");
+  --icon-superscript: url("./assets/icons/superscript.svg");
+  --icon-task: url("./assets/icons/task.svg");
+  --icon-underline: url("./assets/icons/underline.svg");
+  --icon-unfold: url("./assets/icons/unfold.svg");
+  --icon-update: url("./assets/icons/update.svg");
+  --icon-window: url("./assets/icons/window.svg");
+}

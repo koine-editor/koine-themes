@@ -1,0 +1,12 @@
+schema = 1
+kind = "interface"
+id = "carbon"
+name = "Carbon"
+version = "0.1.0"
+api = "v1.0"
+description = "IBM Carbon-inspired interface theme with bundled IBM Plex Sans SC and Mono."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[interface]
+entry = "theme.css"
