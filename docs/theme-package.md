@@ -164,7 +164,8 @@ variable falls back to the built-in icon. Known logical names include
 `link`, `list`, `list-numbered`, `quote`, `delete`, `copy`, `paste`, `search`,
 `replace`, `focus`, `more`, `task`, `file`, `folder`, `folder-open`, `image`,
 `spellcheck`, `update`, `heading-1`, `heading-2`, `heading-3`, `erase`,
-`advanced`, `markdown`, `unfold`, `document-theme`, `keys`, `columns`, `math` and `symbols`.
+`advanced`, `markdown`, `unfold`, `document-theme`, `keys`, `columns`, `math`, `symbols`,
+`appearance`, `editor`, `preview`, `build`, `network`, `developer` and `about`.
 Themes declare only the icons they ship. Icon files and their upstream
 licenses stay inside the package directory; remote icon URLs are rejected.
 

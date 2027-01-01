@@ -236,6 +236,13 @@
 
 /* Icon pack */
 [data-ui-style="adwaita"] {
+  --icon-appearance: url("./assets/icons/appearance.svg");
+  --icon-editor: url("./assets/icons/editor.svg");
+  --icon-preview: url("./assets/icons/preview.svg");
+  --icon-build: url("./assets/icons/build.svg");
+  --icon-network: url("./assets/icons/network.svg");
+  --icon-developer: url("./assets/icons/terminal.svg");
+  --icon-about: url("./assets/icons/info.svg");
   --icon-bold: url("./assets/icons/bold.svg");
   --icon-close: url("./assets/icons/close.svg");
   --icon-code-block: url("./assets/icons/code-block.svg");
