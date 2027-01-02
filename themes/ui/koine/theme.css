@@ -110,6 +110,7 @@
 [data-ui-style="koine"] #doc-path { font-size: 0.7692rem; }
 [data-ui-style="koine"] .icon-btn,
 [data-ui-style="koine"] .window-btn { width: 26px; height: 26px; border-radius: var(--radius); transition: none; }
+[data-ui-style="koine"] .icon-btn.text-btn { width: auto; padding: 0 8px; }
 [data-ui-style="koine"] .icon-btn:active:not(:disabled) { transform: none; }
 [data-ui-style="koine"] .icon-btn:hover:not(:disabled),
 [data-ui-style="koine"] .hb-btn:hover:not(:disabled),
