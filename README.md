@@ -2,7 +2,7 @@
 
 Official visual themes for Koine, distributed as `.kns` style packages.
 
-The editor ships with its built-in default look. Themes are split into two
+The editor ships with the Koine interface theme as its bundled default look; the same source lives in `themes/ui/koine/`. Themes are split into two
 independent axes, each with its own import location:
 
 - **Interface themes** style the application shell (header, toolbar, sidebar,

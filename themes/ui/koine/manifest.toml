@@ -1,0 +1,12 @@
+schema = 1
+kind = "interface"
+id = "koine"
+name = "Koine"
+version = "0.1.0"
+api = "v1.0"
+description = "Classic Qt-inspired interface theme: quiet gray desktop surfaces, steel-blue selection and compact controls."
+authors = ["Koine"]
+license = "BSD-2-Clause"
+
+[interface]
+entry = "theme.css"
